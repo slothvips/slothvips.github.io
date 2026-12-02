@@ -1,7 +1,9 @@
 ---
 title: "带你读红宝书-第三章-语言基础"
 published: 2022-10-09T16:53:43.000Z
-description: ""
+description: "整理 JavaScript 的语法、变量声明和基础数据类型，比较 var、let 与 const 的使用差异。"
+series: "带你读红宝书"
+seriesOrder: 3
 tags: ["阅读", "JavaScript"]
 category: "前端"
 draft: false

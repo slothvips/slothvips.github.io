@@ -1,7 +1,7 @@
 ---
 title: "如何获取dom节点上绑定的所有事件"
 published: 2024-10-07T02:04:39.000Z
-description: ""
+description: "从 DevTools 的 getEventListeners 出发，探索通过包装事件注册与移除接口收集 DOM 事件监听器。"
 tags: ["前端", "事件"]
 category: "前端"
 draft: false

@@ -1,7 +1,7 @@
 ---
 title: "设计模式初见"
 published: 2022-10-31T21:49:41.000Z
-description: ""
+description: "初步认识设计模式的用途、SOLID 设计原则，以及创建型、结构型和行为型模式的分类。"
 tags: ["设计模式"]
 category: "编程基础"
 draft: false

@@ -1,7 +1,7 @@
 ---
 title: "遍历DOM节点的方式又增加咯~"
 published: 2023-02-11T14:01:38.000Z
-description: ""
+description: "通过 NodeIterator 和 TreeWalker 遍历 DOM，比较节点过滤方式，并实现按条件查找节点。"
 tags: ["遍历dom", "NodeIterator", "TreeWalker"]
 category: "前端"
 draft: false

@@ -1,7 +1,7 @@
 ---
 title: "leetcode刷题日记"
 published: 2022-11-13T12:04:01.000Z
-description: ""
+description: "按日期记录 LeetCode 刷题思路与 JavaScript 实现，涵盖数组、栈、链表和二叉树等题型。"
 tags: ["算法", "leetcode"]
 category: "编程基础"
 draft: false

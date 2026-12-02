@@ -10,6 +10,11 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
+    "check:content": "tsx scripts/check-content.ts",
+    "check:build": "tsx scripts/check-content.ts --built",
+    "test": "tsx --test scripts/*.test.ts",
+    "lint:check": "biome check ./src ./scripts",
+    "verify": "pnpm lint:check && pnpm check:content && pnpm test && pnpm check && pnpm type-check && pnpm build && pnpm check:build",
     "build": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build --force && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
     "preview": "astro preview",
     "astro": "astro",
@@ -21,6 +26,7 @@
     "lint": "biome check --write ./src ./scripts",
     "preinstall": "npx only-allow pnpm",
     "lqips": "npx tsx scripts/generate-lqips.ts",
+    "lqips:rebuild": "tsx scripts/generate-lqips.ts --force",
     "github-cards": "npx tsx scripts/generate-github-card-data.ts"
   },
   "dependencies": {

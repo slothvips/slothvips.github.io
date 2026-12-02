@@ -1,7 +1,7 @@
 ---
 title: "杂项笔记汇总"
 published: 2022-07-10T21:38:40.000Z
-description: ""
+description: "汇总开发中的零散备忘，包含包管理镜像、Linux 配置、Git、ADB 与常用工具命令。"
 tags: ["工具", "杂七杂八"]
 category: "笔记"
 draft: false

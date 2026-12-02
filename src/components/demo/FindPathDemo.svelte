@@ -54,7 +54,6 @@ function buildUnobstructedPath() {
 		path.push([x, y]);
 	}
 	for (const [px, py] of path) grids[px][py] = EMPTY;
-	grids = grids;
 }
 
 const isOverEdge = (grid: number[][], [x, y]: Point) =>
@@ -88,7 +87,9 @@ async function findPath(grid: number[][], from: Point, to: Point) {
 	const queue: Array<{ p: Point; path: Point[] }> = [{ p: from, path: [from] }];
 
 	while (queue.length) {
-		const { p, path } = queue.shift()!;
+		const current = queue.shift();
+		if (!current) break;
+		const { p, path } = current;
 		const [x, y] = p;
 		const key = `${x},${y}`;
 		if (visited.has(key)) continue;
@@ -98,13 +99,11 @@ async function findPath(grid: number[][], from: Point, to: Point) {
 			for (const [px, py] of path) {
 				await wait(20);
 				grids[px][py] = PATH;
-				grids = grids;
 			}
 			return path;
 		}
 
 		grids[x][y] = VISITED;
-		grids = grids;
 		await wait(20);
 
 		for (const next of getNextTickPoints(grid, p)) {

@@ -1,7 +1,7 @@
 ---
 title: "读<<最重要的事情只有一件>>"
 published: 2024-03-17T18:40:35.000Z
-description: ""
+description: "阅读《最重要的事情只有一件》的摘抄与笔记，记录关于专注、优先级和行动的思考。"
 tags: ["读书", "最重要的事只有一件"]
 category: "读书"
 draft: false

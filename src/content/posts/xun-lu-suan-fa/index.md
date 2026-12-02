@@ -1,7 +1,7 @@
 ---
 title: "寻路算法"
 published: 2025-04-28T14:27:49.000Z
-description: ""
+description: "用广度优先搜索寻找迷宫最短路径，结合可交互演示观察节点遍历和路径生成的过程。"
 tags: ["路径规划", "寻路算法"]
 category: "算法"
 draft: false

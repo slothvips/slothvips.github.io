@@ -1,7 +1,7 @@
 ---
 title: "过期的副作用"
 published: 2024-04-03T20:13:34.000Z
-description: ""
+description: "分析旧请求覆盖新结果的异步竞态，通过缓存、过期标记和取消请求避免过期副作用。"
 tags: ["竞态", "异步", "副作用"]
 category: "前端"
 draft: false

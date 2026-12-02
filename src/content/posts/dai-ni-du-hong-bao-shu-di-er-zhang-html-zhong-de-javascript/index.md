@@ -1,7 +1,9 @@
 ---
 title: "带你读红宝书-第二章-HTML中的JavaScript"
 published: 2022-10-07T08:07:48.000Z
-description: ""
+description: "梳理 HTML 中引入 JavaScript 的方式，理解行内脚本、外部脚本、动态加载与 noscript 元素。"
+series: "带你读红宝书"
+seriesOrder: 2
 tags: ["阅读", "JavaScript"]
 category: "前端"
 draft: false

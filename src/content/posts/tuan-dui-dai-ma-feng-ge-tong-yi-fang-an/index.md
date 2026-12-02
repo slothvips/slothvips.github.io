@@ -1,7 +1,7 @@
 ---
 title: "团队代码风格统一方案"
 published: 2023-09-25T21:30:25.000Z
-description: ""
+description: "使用 Prettier、ESLint 与 EditorConfig 统一团队代码风格，减少格式差异带来的协作成本。"
 tags: ["规范", "团队", "代码风格", "工具"]
 category: "前端"
 draft: false

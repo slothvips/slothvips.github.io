@@ -1,7 +1,7 @@
 ---
 title: "vue源码之mustache模板"
 published: 2022-07-04T15:28:40.000Z
-description: ""
+description: "从 Mustache 模板的使用入手，分析 tokens 的生成与渲染过程，并手写一个简易模板引擎。"
 tags: ["vue", "源码", "mustache"]
 category: "前端"
 draft: false

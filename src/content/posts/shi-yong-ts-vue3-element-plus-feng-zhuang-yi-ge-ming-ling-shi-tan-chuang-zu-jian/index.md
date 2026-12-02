@@ -1,7 +1,7 @@
 ---
 title: "使用TS+Vue3+element-plus封装一个命令式弹窗组件"
 published: 2023-03-29T22:23:41.000Z
-description: ""
+description: "基于 TypeScript、Vue 3 和 Element Plus 实现命令式弹窗，处理显隐、应用上下文与 Promise 返回值。"
 tags: ["组件封装", "命令式弹窗"]
 category: "前端"
 draft: false

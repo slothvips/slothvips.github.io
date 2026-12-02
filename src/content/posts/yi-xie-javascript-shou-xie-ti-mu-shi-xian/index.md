@@ -1,7 +1,7 @@
 ---
 title: "一些JavaScript手写题目实现"
 published: 2022-08-01T18:55:16.000Z
-description: ""
+description: "汇总 JavaScript 手写练习，涵盖拷贝、函数绑定、防抖节流、发布订阅、并发控制与 Promise。"
 tags: ["手写", "基础", "JavaScript"]
 category: "前端"
 draft: false
@@ -352,7 +352,7 @@ setTimeout(
 );
 ```
 
-通过上边的例子可以得出结果总是得到第一次响应慢的结果,而我们希望得到的最新发起请求的结果;怎么办呢?其实这里是一个典型的过期副作用问题,已在一篇文章中阐述过:https://pandavips.github.io/blogs/2024/guoqidefuzuoyong.html
+通过上边的例子可以得出结果总是得到第一次响应慢的结果,而我们希望得到的最新发起请求的结果;怎么办呢?其实这里是一个典型的过期副作用问题,已在一篇文章中阐述过：[过期的副作用](/posts/guo-qi-de-fu-zuo-yong/)
 
 ## 发布订阅
 
@@ -646,6 +646,6 @@ console.log(res); //3
 
 关于如何手写一个符合 PromiseA+ 规范的 Promise 实现，我已经在另一篇文章中详细讨论过了。你可以在以下链接中找到完整的实现和解释:
 
-[手写一个符合 PromiseA+ 规范的 Promise](https://pandavips.github.io/blogs/2023/liaoyiliaoPromise.html)
+[手写一个符合 PromiseA+ 规范的 Promise](/posts/liao-yi-liao-promise/)
 
 这篇文章深入探讨了 Promise 的内部工作原理，并提供了一个完整的、符合规范的实现。我建议你查看该文章以获取更详细的信息和代码示例。

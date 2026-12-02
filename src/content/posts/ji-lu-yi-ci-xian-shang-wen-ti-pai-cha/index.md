@@ -1,7 +1,7 @@
 ---
 title: "记录一次线上问题排查"
 published: 2023-03-08T17:41:30.000Z
-description: ""
+description: "记录一次线上故障的定位过程，从初步排查到逐项排除，整理找到问题的线索与经验。"
 tags: ["解决问题", "npm包", "大胆猜想", "合理假设"]
 category: "前端"
 draft: false

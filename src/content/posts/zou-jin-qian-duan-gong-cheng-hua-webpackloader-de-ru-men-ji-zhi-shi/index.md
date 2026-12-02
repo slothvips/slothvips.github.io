@@ -1,7 +1,7 @@
 ---
 title: "走近前端工程化-WebPackloader的入门级知识"
 published: 2022-09-26T11:30:49.000Z
-description: ""
+description: "理解 Webpack Loader 的执行顺序、pitch 阶段和异步处理，通过手写示例认识资源转换流程。"
 tags: ["工程化", "webpack", "loader"]
 category: "前端"
 draft: false
@@ -50,7 +50,7 @@ import Styles from '-!style-loader!css-loader?modules!./styles.css';`
 pitch是loader上的一个方法,可以更方便我们进行流程控制;如果pitch有返回值,那么将触发熔断机制;如果触发熔断机制,那么这个pitch执行完成之后,流程会返回到上一个loader的主函数,这样更利于在代码中来控制流程,而不是通过固定的配置
 
 流程可以看下图
-<img src="./imgs/20220924104436.png" />
+![Webpack Loader 的 pitch 执行流程](./imgs/20220924104436.png)
 
 ```js
 module.exports = function (source) {  

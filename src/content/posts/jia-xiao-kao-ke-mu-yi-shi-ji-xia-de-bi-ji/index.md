@@ -1,7 +1,7 @@
 ---
 title: "驾校-考科目一时记下的笔记"
 published: 2022-07-16T22:18:47.000Z
-description: ""
+description: "整理驾考科目一复习中的名词、记忆口诀与扣分题，作为个人备考速查笔记。"
 tags: ["驾校", "科目一"]
 category: "个人"
 draft: false

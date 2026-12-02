@@ -1,7 +1,9 @@
 ---
 title: "带你读红宝书-第一章-什么是JavaScript"
 published: 2022-10-07T07:14:05.000Z
-description: ""
+description: "从 JavaScript 的诞生背景出发，认识 ECMAScript 标准，以及语言与浏览器实现之间的关系。"
+series: "带你读红宝书"
+seriesOrder: 1
 tags: ["阅读", "JavaScript"]
 category: "前端"
 draft: false

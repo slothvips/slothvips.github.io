@@ -1,7 +1,7 @@
 ---
 title: "前来领教一下函数式编程的魅力"
 published: 2023-04-15T15:52:06.000Z
-description: ""
+description: "通过 JavaScript 实例理解纯函数、柯里化、不可变数据与函数组合，探索函数式编程的使用方式。"
 tags: ["函数式编程"]
 category: "前端"
 draft: false

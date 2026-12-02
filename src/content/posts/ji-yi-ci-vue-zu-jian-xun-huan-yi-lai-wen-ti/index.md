@@ -1,7 +1,7 @@
 ---
 title: "记一次Vue组件循环依赖问题"
 published: 2022-12-14T14:18:33.000Z
-description: ""
+description: "记录 Vue 组件循环依赖导致的问题，梳理触发场景与解决过程。"
 tags: ["Vue"]
 category: "前端"
 draft: false

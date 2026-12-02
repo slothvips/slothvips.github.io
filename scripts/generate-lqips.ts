@@ -8,6 +8,7 @@ import sharp from "sharp";
 const SRC_DIR = "src";
 const PUBLIC_DIR = "public";
 const OUTPUT_FILE = "src/constants/lqips.json";
+const force = process.argv.includes("--force");
 // 需要忽略的目录（相对于项目根目录）
 const IGNORE_DIRS = [
 	"public/favicon/**",
@@ -33,6 +34,7 @@ function rgbToHex(color: RgbColor): string {
 async function processImage(imagePath: string): Promise<string | null> {
 	try {
 		const { data, info } = await sharp(imagePath)
+			.toColourspace("srgb")
 			.resize(2, 2, { fit: "fill" })
 			.raw()
 			.toBuffer({ resolveWithObject: true });
@@ -101,10 +103,10 @@ async function main() {
 		);
 	}
 
-	// 过滤掉已有数据的图片
+	// shortcut: 缓存按路径复用；替换同名图片后运行 pnpm lqips:rebuild。
 	const newFiles = files.filter((file) => {
 		const key = filePathToKey(file);
-		return !(key in existingLqips);
+		return force || !(key in existingLqips);
 	});
 
 	console.log(
@@ -131,7 +133,10 @@ async function main() {
 
 	const dir = path.dirname(OUTPUT_FILE);
 	await fs.mkdir(dir, { recursive: true });
-	await fs.writeFile(OUTPUT_FILE, JSON.stringify(lqips, null, 2), "utf-8");
+	const output = JSON.stringify(lqips, null, 2);
+	if (output !== (await fs.readFile(OUTPUT_FILE, "utf-8").catch(() => ""))) {
+		await fs.writeFile(OUTPUT_FILE, output, "utf-8");
+	}
 
 	console.log(
 		`\nDone! Processed ${processed}/${newFiles.length} new images. Total: ${Object.keys(lqips).length}. Output: ${OUTPUT_FILE}`,

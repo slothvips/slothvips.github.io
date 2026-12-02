@@ -1,7 +1,7 @@
 ---
 title: "聊一聊Promise"
 published: 2023-12-15T20:53:34.000Z
-description: ""
+description: "从回调地狱理解 Promise，演示链式调用、手写实现与 async/await，梳理异步编程的关键概念。"
 tags: ["promise", "异步", "回调地狱", "await/async"]
 category: "前端"
 draft: false

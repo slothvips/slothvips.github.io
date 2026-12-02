@@ -25,6 +25,10 @@ pnpm new-post      # 新建文章
 pnpm new-dynamic   # 新建动态
 pnpm check         # Astro 类型与内容检查
 pnpm lint          # Biome 检查并修复
+pnpm lint:check    # 只检查，不修改文件
+pnpm check:content # 检查摘要、系列顺序、本地图片与站内文章链接
+pnpm test          # 脚本与搜索竞态回归测试
+pnpm verify        # 发布前完整验证（包含构建和产物链接检查，不发布）
 ```
 
 ## 目录结构
@@ -133,6 +137,9 @@ image: "./cover.webp"
 
 也可以直接用网络图片，或放一张到 `public/` 后用 `/xxx.png` 引用。
 
+正文优先使用 Markdown 图片语法，以便 Astro 处理和优化本地图片。
+替换同名图片后运行 `pnpm lqips:rebuild`，重新生成加载前的占位渐变；普通构建会复用已有缓存。
+
 ### 4. 本地检查
 
 ```bash
@@ -180,7 +187,9 @@ seriesOrder: 2
 ./deploy.sh
 ```
 
-脚本会执行 `pnpm build`，把 `dist/` 推送到 `gh-pages` 分支。发布前请确认本地改动已提交。
+脚本要求工作区干净，先执行 `pnpm verify`，通过后才把 `dist/` 推送到 `gh-pages` 分支。
+如果验证生成了新的图片占位色或 GitHub 卡片缓存，脚本会停止发布；检查并提交这些改动后重新运行。
+只验证、不发布时运行 `pnpm verify`。
 
 ## License
 

@@ -1,7 +1,9 @@
 ---
 title: "带你读红宝书之生成器"
 published: 2022-12-25T13:54:44.000Z
-description: ""
+description: "用实例理解生成器的暂停与恢复、yield 的输入输出，以及生成器与迭代器的配合方式。"
+series: "带你读红宝书"
+seriesOrder: 5
 tags: ["红宝书", "生成器"]
 category: "前端"
 draft: false

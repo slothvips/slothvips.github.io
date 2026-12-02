@@ -1,7 +1,7 @@
 ---
 title: "React class 组件的生命周期"
 published: 2022-08-09T09:08:59.000Z
-description: ""
+description: "按挂载、更新、卸载和错误处理梳理 React class 组件生命周期，说明常见钩子的职责。"
 tags: ["React", "React生命周期"]
 category: "前端"
 draft: false
@@ -10,7 +10,9 @@ draft: false
 
 这里贴一个官方文档的链接:[React中文官方对生命周期的解释](https://react.docschina.org/docs/react-component.html)
 
-然后还有一张图:<img src="./imgs/react组件生命周期.png">
+然后还有一张图：
+
+![React class 组件生命周期](./imgs/react组件生命周期.png)
 
 由图上的逻辑来看,我们可以分为三个大的部分来展开讲述这个生命周期,分别是:`挂载时`,`更新时`,`卸载时`.
 

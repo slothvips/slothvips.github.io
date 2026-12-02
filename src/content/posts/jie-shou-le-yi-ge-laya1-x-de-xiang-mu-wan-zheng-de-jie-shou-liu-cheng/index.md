@@ -1,7 +1,7 @@
 ---
 title: "接手了一个laya1.x的项目,完整的接手流程"
 published: 2023-07-17T08:02:19.000Z
-description: ""
+description: "记录接手 Laya 1.x 项目的过程，包括开发环境准备、基础知识补齐和项目入口梳理。"
 tags: ["Laya", "ActionScript", "游戏开发"]
 category: "游戏"
 draft: false

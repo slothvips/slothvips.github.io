@@ -1,7 +1,7 @@
 ---
 title: "手把手教你撸vue3的响应系统"
 published: 2023-04-24T16:40:16.000Z
-description: ""
+description: "跟随《Vue.js 设计与实现》手写简易响应系统，逐步实现依赖收集、副作用调度与 watch。"
 tags: ["响应式", "vue3"]
 category: "前端"
 draft: false

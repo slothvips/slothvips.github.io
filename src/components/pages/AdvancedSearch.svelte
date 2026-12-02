@@ -15,6 +15,14 @@ let keyword = "";
 let results: SearchResult[] = [];
 let isSearching = false;
 let initialized = false;
+let searchRequestId = 0;
+let debounceTimer: ReturnType<typeof setTimeout>;
+
+const cancelPendingSearch = () => {
+	clearTimeout(debounceTimer);
+	searchRequestId += 1;
+	isSearching = false;
+};
 
 // 在客户端获取 URL 参数
 const getInitialKeyword = (): string => {
@@ -41,8 +49,10 @@ const fakeResult: SearchResult[] = [
 
 // --- Core Search Logic ---
 const search = async () => {
+	const requestId = ++searchRequestId;
 	if (!initialized || !keyword.trim()) {
 		results = [];
+		isSearching = false;
 		return;
 	}
 	isSearching = true;
@@ -53,6 +63,7 @@ const search = async () => {
 			const rawResults = await Promise.all(
 				response.results.map((item) => item.data()),
 			);
+			if (requestId !== searchRequestId) return;
 			results = rawResults;
 		} else if (import.meta.env.DEV) {
 			// 开发模式下的模拟结果
@@ -63,10 +74,11 @@ const search = async () => {
 			);
 		}
 	} catch (error) {
+		if (requestId !== searchRequestId) return;
 		console.error("Search error:", error);
 		results = [];
 	} finally {
-		isSearching = false;
+		if (requestId === searchRequestId) isSearching = false;
 	}
 };
 
@@ -91,21 +103,33 @@ onMount(() => {
 	if (import.meta.env.DEV) {
 		initialize();
 	} else {
-		// 生产环境等待 Pagefind 加载
-		window.__loadPagefind?.();
 		if (window.pagefind) {
 			initialize();
 		} else {
 			document.addEventListener("pagefindready", initialize, {
 				once: true,
 			});
+			document.addEventListener("pagefindloaderror", initialize, {
+				once: true,
+			});
+			window.__loadPagefind?.();
 		}
 	}
+
+	return () => {
+		document.removeEventListener("pagefindready", initialize);
+		document.removeEventListener("pagefindloaderror", initialize);
+		cancelPendingSearch();
+	};
 });
 
-let debounceTimer: NodeJS.Timeout;
-const handleInput = () => {
-	clearTimeout(debounceTimer);
+const handleInput = (event: Event) => {
+	keyword = (event.currentTarget as HTMLInputElement).value;
+	cancelPendingSearch();
+	if (!keyword.trim()) {
+		results = [];
+		return;
+	}
 	debounceTimer = setTimeout(() => {
 		search();
 	}, 300);

@@ -1,7 +1,7 @@
 ---
 title: "用大白话让你明白虚拟DOM的DIFF算法"
 published: 2023-06-27T11:30:37.000Z
-description: ""
+description: "用简单渲染器理解虚拟 DOM，再逐步拆解 DIFF 算法如何比较节点并复用真实 DOM。"
 tags: ["diff", "虚拟dom", "双端对比"]
 category: "前端"
 draft: false

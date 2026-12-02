@@ -1,7 +1,7 @@
 ---
 title: "我免费了！（🌼🐓）--离职有感"
 published: 2022-06-21T00:00:00.000Z
-description: ""
+description: "离职后的个人记录，回顾技术与协作方面的收获，也写下接下来的生活安排。"
 tags: ["感悟", "碎碎念"]
 category: "个人"
 draft: false

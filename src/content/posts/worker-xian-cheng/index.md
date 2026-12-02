@@ -1,7 +1,7 @@
 ---
 title: "Worker线程"
 published: 2023-02-20T12:51:08.000Z
-description: ""
+description: "梳理 Web Worker 的类型、运行环境、消息通信与数据传递，讨论如何把耗时任务移出主线程。"
 tags: ["worker", "线程"]
 category: "前端"
 draft: false

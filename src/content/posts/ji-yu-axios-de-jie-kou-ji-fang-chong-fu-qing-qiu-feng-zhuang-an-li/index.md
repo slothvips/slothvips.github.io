@@ -1,7 +1,7 @@
 ---
 title: "基于axios的接口级防重复请求封装案例"
 published: 2023-01-08T22:21:22.000Z
-description: ""
+description: "利用 Axios 的请求取消能力封装接口级去重，减少重复请求，并比较它与防抖、节流的区别。"
 tags: ["axios", "接口", "防抖", "节流"]
 category: "前端"
 draft: false

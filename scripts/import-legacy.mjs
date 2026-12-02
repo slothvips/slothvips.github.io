@@ -5,7 +5,9 @@ import path from "node:path";
 import matter from "gray-matter";
 import { pinyin } from "pinyin-pro";
 
-const SRC = process.env.LEGACY_BLOG || "/Users/unsloth/unsloth_workspace/github/pandabox/blog/blogs";
+const SRC =
+	process.env.LEGACY_BLOG ||
+	"/Users/unsloth/unsloth_workspace/github/pandabox/blog/blogs";
 const DEST = path.resolve("src/content/posts");
 const years = process.argv.slice(2);
 
@@ -13,14 +15,20 @@ function toDate(raw) {
 	if (raw instanceof Date) return raw;
 	const s = String(raw).trim();
 	if (/^\d{4}-\d{1,2}-\d{1,2}T/.test(s)) return new Date(s);
-	const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+	const m = s.match(
+		/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/,
+	);
 	if (!m) throw new Error(`无法解析日期: ${raw}`);
 	const [, y, mo, d, h = 0, mi = 0, se = 0] = m;
 	return new Date(+y, +mo - 1, +d, +h, +mi, +se);
 }
 
 function slugify(title) {
-	return pinyin(title, { toneType: "none", type: "string", nonZh: "consecutive" })
+	return pinyin(title, {
+		toneType: "none",
+		type: "string",
+		nonZh: "consecutive",
+	})
 		.replace(/[^a-zA-Z0-9]+/g, "-")
 		.replace(/^-|-$/g, "")
 		.toLowerCase();
@@ -28,8 +36,16 @@ function slugify(title) {
 
 function convertBody(body) {
 	return body
-		.replace(/^```(\w+)/gm, (_m, lang) => "```" + lang.toLowerCase())
-		.replace(/^::: +details(.*)$/gm, (_m, title) => `<details>\n<summary>${title.trim() || "展开"}</summary>\n`)
+		.replace(
+			/<img\s+src=["'](\.?\/?imgs\/[^"']+)["']\s*\/?>/gi,
+			(_match, src) => `\n![${path.parse(src).name}](${src})\n`,
+		)
+		.replace(/^```(\w+)/gm, (_m, lang) => `\`\`\`${lang.toLowerCase()}`)
+		.replace(
+			/^::: +details(.*)$/gm,
+			(_m, title) =>
+				`<details>\n<summary>${title.trim() || "展开"}</summary>\n`,
+		)
 		.replace(/^:::$/gm, "</details>");
 }
 
@@ -43,7 +59,9 @@ for (const year of years) {
 
 		let body = convertBody(content);
 		// 相对图片 ./imgs/x.png -> 复制到文章目录并保持相对路径
-		for (const [, src] of body.matchAll(/\]\((\.?\/?imgs\/[^)\s]+)\)/g)) {
+		for (const [, src] of body.matchAll(
+			/(?:\]\(|\bsrc=["'])(\.?\/?imgs\/[^)"'\s]+)/g,
+		)) {
 			const abs = path.resolve(dir, src.replace(/^\.?\//, ""));
 			if (!fs.existsSync(abs)) {
 				console.warn(`  图片缺失: ${src}`);

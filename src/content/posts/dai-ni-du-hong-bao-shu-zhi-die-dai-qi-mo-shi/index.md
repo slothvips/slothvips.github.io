@@ -1,7 +1,9 @@
 ---
 title: "带你读红宝书之迭代器模式"
 published: 2022-12-21T16:39:13.000Z
-description: ""
+description: "理解可迭代协议与迭代器协议，手写自定义迭代器，并梳理提前终止迭代的行为。"
+series: "带你读红宝书"
+seriesOrder: 4
 tags: ["红宝书", "迭代器"]
 category: "前端"
 draft: false
