@@ -29,7 +29,11 @@ const posts = filesIn(postsDir)
 			file: path.relative(root, file),
 		};
 	})
-	.sort((a, b) => a.title.localeCompare(b.title, "zh"));
+	.sort(
+		(a, b) =>
+			b.published.localeCompare(a.published) ||
+			a.title.localeCompare(b.title, "zh"),
+	);
 
 const rows = posts.map((post) => {
 	const title = post.title.replace(/\|/g, "\\|");
