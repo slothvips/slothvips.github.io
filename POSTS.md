@@ -4,7 +4,7 @@
 
 | 标题 | 分类 | 日期 | 文件 |
 |---|---|---|---|
-| macOS 上把 Clash Verge Rev 的 DNS 接进 mihomo：完整教程 | 工具 | 2026-12-02 | [src/content/posts/macos-clash-verge-dns-mihomo-jiao-cheng/index.md](src/content/posts/macos-clash-verge-dns-mihomo-jiao-cheng/index.md) |
+| ChatGPT 桌面版（Codex 内核）代理分流说明书 | 工具 | 2026-12-02 | [src/content/posts/chatgpt-codex-dai-li-fen-liu/index.md](src/content/posts/chatgpt-codex-dai-li-fen-liu/index.md) |
 | 预定我的年度最佳AI工具 Magpie | Ai | 2026-11-19 | [src/content/posts/yu-ding-wo-de-nian-du-zui-jia-ai-gong-ju/index.md](src/content/posts/yu-ding-wo-de-nian-du-zui-jia-ai-gong-ju/index.md) |
 | 寻路算法 | 算法 | 2025-04-28 | [src/content/posts/xun-lu-suan-fa/index.md](src/content/posts/xun-lu-suan-fa/index.md) |
 | 如何获取dom节点上绑定的所有事件 | 前端 | 2024-10-07 | [src/content/posts/ru-he-huo-qu-dom-jie-dian-shang-bang-ding-de-suo-you-shi-jian/index.md](src/content/posts/ru-he-huo-qu-dom-jie-dian-shang-bang-ding-de-suo-you-shi-jian/index.md) |
