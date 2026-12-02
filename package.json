@@ -7,7 +7,9 @@
   },
   "packageManager": "pnpm@11.22.0",
   "scripts": {
+    "predev": "tsx scripts/generate-post-index.ts",
     "dev": "astro dev",
+    "post-index": "tsx scripts/generate-post-index.ts",
     "start": "astro dev",
     "check": "astro check",
     "check:content": "tsx scripts/check-content.ts",
@@ -15,7 +17,7 @@
     "test": "tsx --test scripts/*.test.ts",
     "lint:check": "biome check ./src ./scripts",
     "verify": "pnpm lint:check && pnpm check:content && pnpm test && pnpm check && pnpm type-check && pnpm build && pnpm check:build",
-    "build": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build --force && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
+    "build": "npx tsx scripts/generate-post-index.ts && npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build --force && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",

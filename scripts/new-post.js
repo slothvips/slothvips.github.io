@@ -1,5 +1,6 @@
 /* This is a script to create a new post markdown file with front-matter */
 
+import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { pinyin } from "pinyin-pro";
@@ -121,3 +122,4 @@ fs.writeFileSync(fullPath, content, { flag: "wx" });
 
 console.log(`Post ${fullPath} created`);
 console.log("记得把 frontmatter 的 description 改成真正的一句话摘要");
+execSync("npx tsx scripts/generate-post-index.ts", { stdio: "inherit" });
